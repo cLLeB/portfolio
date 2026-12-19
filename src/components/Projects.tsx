@@ -222,7 +222,7 @@ const Projects = () => {
           )}
         </motion.div>
 
-        <div className="relative group max-w-4xl mx-auto px-4 md:px-0">
+        <div className="relative group max-w-4xl mx-auto">
           {/* Navigation Arrows - Only visible on desktop hover */}
           <div className="hidden lg:block absolute -left-20 top-1/2 -translate-y-1/2 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
             <motion.button
@@ -270,15 +270,15 @@ const Projects = () => {
                 {visibleProjects.map((project, index) => (
                   <motion.div
                     key={`${currentIndex}-${index}`}
-                    className="group relative bg-white dark:bg-black/60 backdrop-blur-md rounded-3xl p-6 sm:p-10 border border-gray-200 dark:border-accent-500/30 hover:border-accent-500/50 transition-all duration-500 shadow-xl flex flex-col h-full overflow-hidden"
+                    className="group relative bg-white dark:bg-black/60 backdrop-blur-md rounded-3xl p-5 sm:p-10 border border-gray-200 dark:border-accent-500/30 hover:border-accent-500/50 transition-all duration-500 shadow-xl flex flex-col h-full overflow-hidden"
                     whileHover={{ y: -5 }}
                   >
                     {/* Glassmorphism Highlight */}
                     <div className="absolute inset-0 bg-gradient-to-br from-accent-500/5 to-accent-600/5 rounded-3xl pointer-events-none"></div>
 
                     <div className="relative z-10 flex flex-col h-full">
-                      <div className="flex items-center justify-between mb-8">
-                        <div className="flex items-center space-x-4">
+                      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6 sm:mb-8">
+                        <div className="flex items-center space-x-4 min-w-0">
                           {project.image ? (
                             <div
                               className="w-12 h-12 rounded-2xl overflow-hidden cursor-pointer hover:scale-105 transition-transform duration-300 border border-gray-200 dark:border-white/10 shadow-md flex-shrink-0"
@@ -301,7 +301,7 @@ const Projects = () => {
                             </div>
                           )}
                           <div className="min-w-0">
-                            <h3 className="text-xl sm:text-2xl font-bold text-gray-800 dark:text-white group-hover:text-accent-600 dark:group-hover:text-accent-400 transition-colors duration-300">
+                            <h3 className="break-words text-xl sm:text-2xl font-bold text-gray-800 dark:text-white group-hover:text-accent-600 dark:group-hover:text-accent-400 transition-colors duration-300">
                               {isMobile ? (project.shortTitle || project.title) : project.title}
                             </h3>
                             <span className="text-xs sm:text-sm text-accent-600 dark:text-accent-400 font-medium tracking-wider uppercase">
@@ -311,14 +311,14 @@ const Projects = () => {
 
                         </div>
 
-                        <div className="flex space-x-2">
+                        <div className="flex space-x-2 flex-shrink-0">
                           {project.github && (
                             <motion.a
                               href={project.github}
                               target="_blank"
                               rel="noopener noreferrer"
                               aria-label={`${project.title} source on GitHub`}
-                              className="p-2.5 rounded-xl bg-gray-100 dark:bg-white/5 hover:bg-gray-200 dark:hover:bg-white/10 transition-colors text-gray-600 dark:text-gray-400 hover:text-accent-600 dark:hover:text-accent-400"
+                              className="flex items-center justify-center p-2.5 rounded-xl bg-gray-100 dark:bg-white/5 hover:bg-gray-200 dark:hover:bg-white/10 transition-colors text-gray-600 dark:text-gray-400 hover:text-accent-600 dark:hover:text-accent-400"
                               whileHover={{ scale: 1.1 }}
                               whileTap={{ scale: 0.9 }}
                             >
@@ -331,7 +331,7 @@ const Projects = () => {
                               target="_blank"
                               rel="noopener noreferrer"
                               aria-label={`${project.title} on the Microsoft Store`}
-                              className="p-2.5 rounded-xl bg-gray-100 dark:bg-white/5 hover:bg-gray-200 dark:hover:bg-white/10 transition-colors text-gray-600 dark:text-gray-400 hover:text-accent-600 dark:hover:text-accent-400"
+                              className="flex items-center justify-center p-2.5 rounded-xl bg-gray-100 dark:bg-white/5 hover:bg-gray-200 dark:hover:bg-white/10 transition-colors text-gray-600 dark:text-gray-400 hover:text-accent-600 dark:hover:text-accent-400"
                               whileHover={{ scale: 1.1 }}
                               whileTap={{ scale: 0.9 }}
                             >
@@ -344,7 +344,7 @@ const Projects = () => {
                               target="_blank"
                               rel="noopener noreferrer"
                               aria-label={`${project.title} downloads and release notes`}
-                              className="p-2.5 rounded-xl bg-gray-100 dark:bg-white/5 hover:bg-gray-200 dark:hover:bg-white/10 transition-colors text-gray-600 dark:text-gray-400 hover:text-amber-600 dark:hover:text-amber-400"
+                              className="flex items-center justify-center p-2.5 rounded-xl bg-gray-100 dark:bg-white/5 hover:bg-gray-200 dark:hover:bg-white/10 transition-colors text-gray-600 dark:text-gray-400 hover:text-amber-600 dark:hover:text-amber-400"
                               whileHover={{ scale: 1.1 }}
                               whileTap={{ scale: 0.9 }}
                             >
@@ -357,7 +357,7 @@ const Projects = () => {
                               target="_blank"
                               rel="noopener noreferrer"
                               aria-label={`${project.title} live site`}
-                              className="p-2.5 rounded-xl bg-gray-100 dark:bg-white/5 hover:bg-gray-200 dark:hover:bg-white/10 transition-colors text-gray-600 dark:text-gray-400 hover:text-accent-600 dark:hover:text-accent-400"
+                              className="flex items-center justify-center p-2.5 rounded-xl bg-gray-100 dark:bg-white/5 hover:bg-gray-200 dark:hover:bg-white/10 transition-colors text-gray-600 dark:text-gray-400 hover:text-accent-600 dark:hover:text-accent-400"
                               whileHover={{ scale: 1.1 }}
                               whileTap={{ scale: 0.9 }}
                             >
@@ -367,7 +367,7 @@ const Projects = () => {
                         </div>
                       </div>
 
-                      <p className="text-gray-600 dark:text-gray-300 leading-relaxed mb-6 text-base sm:text-lg">
+                      <p className="text-gray-600 dark:text-gray-300 break-words leading-relaxed mb-6 text-base sm:text-lg">
                         {isMobile ? (project.shortDesc || project.description) : project.description}
                       </p>
 
@@ -378,7 +378,7 @@ const Projects = () => {
                           {Array.isArray(project.features) && project.features.slice(0, 3).map((feature: string, featureIndex: number) => (
                             <li key={featureIndex} className="flex items-start text-sm text-gray-600 dark:text-gray-400">
                               <div className="w-1.5 h-1.5 bg-accent-500 rounded-full mt-1.5 mr-3 flex-shrink-0"></div>
-                              <span className="line-clamp-2">{feature}</span>
+                              <span className="min-w-0 break-words sm:line-clamp-2">{feature}</span>
                             </li>
                           ))}
                         </ul>
@@ -401,19 +401,28 @@ const Projects = () => {
             </AnimatePresence>
           </div>
 
-          {/* Pagination Indicators */}
-          <div className="flex justify-center items-center space-x-2 sm:space-x-3 mt-8 sm:mt-12">
-            {Array.from({ length: maxIndex + 1 }).map((_, i) => (
+          {/* Pagination Indicators: the button is the tap area, the span is the dot */}
+          <div className="flex justify-center items-center mt-4 sm:mt-8">
+            {projects.map((project, i) => (
               <motion.button
                 key={i}
                 onClick={() => paginate(i)}
-                className={`h-2 rounded-full transition-all duration-300 ${currentIndex === i
-                  ? 'w-8 sm:w-12 bg-accent-700 dark:bg-accent-600'
-                  : 'w-2 sm:w-3 bg-gray-300 dark:bg-white/20 hover:bg-gray-400 dark:hover:bg-white/40'
+                aria-label={project.title}
+                aria-current={currentIndex === i}
+                className={`group/dot h-11 min-w-0 flex items-center justify-center ${currentIndex === i
+                  ? 'flex-none w-10 sm:w-16'
+                  : 'flex-1 max-w-[24px]'
                   }`}
                 whileHover={{ scale: 1.2 }}
                 whileTap={{ scale: 0.9 }}
-              />
+              >
+                <span
+                  className={`block h-2 rounded-full transition-all duration-300 ${currentIndex === i
+                    ? 'w-8 sm:w-12 bg-accent-700 dark:bg-accent-600'
+                    : 'w-2 sm:w-3 bg-gray-300 dark:bg-white/20 group-hover/dot:bg-gray-400 dark:group-hover/dot:bg-white/40'
+                    }`}
+                />
+              </motion.button>
             ))}
           </div>
         </div>

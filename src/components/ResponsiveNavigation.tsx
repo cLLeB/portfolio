@@ -90,7 +90,7 @@ const ResponsiveNavigation = () => {
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.8, ease: "easeOut" }}
         style={{
-          boxShadow: scrolled ? '0 8px 32px rgba(0, 0, 0, 0.1), 0 0 20px rgba(59, 130, 246, 0.1)' : 'none'
+          boxShadow: scrolled ? '0 8px 32px rgba(0, 0, 0, 0.1)' : 'none'
         }}
       >
         <div className="container mx-auto px-4 sm:px-6">
@@ -108,14 +108,6 @@ const ResponsiveNavigation = () => {
               >
                 <motion.div
                   className="w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center relative overflow-hidden border-2 border-accent-500"
-                  animate={{
-                    boxShadow: [
-                      '0 0 20px rgba(59, 130, 246, 0.5)',
-                      '0 0 30px rgba(147, 51, 234, 0.5)',
-                      '0 0 20px rgba(59, 130, 246, 0.5)'
-                    ]
-                  }}
-                  transition={{ duration: 2, repeat: Infinity }}
                 >
                   <Image
                     src="/dp/me.jpg"
@@ -151,24 +143,11 @@ const ResponsiveNavigation = () => {
                   key={item.id}
                   onClick={() => scrollToSection(item.id)}
                   className={`relative px-3 lg:px-4 py-2 text-sm font-medium transition-all duration-300 rounded-lg ${activeSection === item.id
-                    ? 'text-white bg-accent-700 dark:bg-accent-600 shadow-lg'
+                    ? 'text-white bg-accent-700 dark:bg-accent-600'
                     : 'text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10'
                     }`}
-                  whileHover={{
-                    scale: 1.05,
-                    boxShadow: activeSection === item.id
-                      ? '0 0 25px rgba(59, 130, 246, 0.6)'
-                      : '0 0 15px rgba(100, 100, 100, 0.2)'
-                  }}
+                  whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
-                  animate={activeSection === item.id ? {
-                    boxShadow: [
-                      '0 0 20px rgba(59, 130, 246, 0.6)',
-                      '0 0 30px rgba(147, 51, 234, 0.6)',
-                      '0 0 20px rgba(59, 130, 246, 0.6)'
-                    ]
-                  } : {}}
-                  transition={{ duration: 2, repeat: Infinity }}
                 >
                   <span className="flex items-center gap-2">
                     <item.icon size={16} />
@@ -190,7 +169,7 @@ const ResponsiveNavigation = () => {
               {/* Theme Toggle */}
               <motion.button
                 onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-                className="p-2 rounded-lg bg-gray-100 dark:bg-white/10 text-gray-800 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-white/20 transition-colors"
+                className="flex items-center justify-center p-2 rounded-lg bg-gray-100 dark:bg-white/10 text-gray-800 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-white/20 transition-colors"
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.9 }}
               >
@@ -202,7 +181,7 @@ const ResponsiveNavigation = () => {
             <div className="flex items-center gap-2 lg:hidden">
               <motion.button
                 onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-                className="p-2 rounded-lg bg-gray-100 dark:bg-white/10 text-gray-800 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-white/20 transition-colors"
+                className="flex items-center justify-center p-2 rounded-lg bg-gray-100 dark:bg-white/10 text-gray-800 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-white/20 transition-colors"
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.9 }}
               >
@@ -219,7 +198,7 @@ const ResponsiveNavigation = () => {
               </motion.button>
 
               <motion.button
-                className="p-2 rounded-lg bg-gray-100 dark:bg-white/10 backdrop-blur-sm text-gray-800 dark:text-gray-300 border border-gray-200 dark:border-white/20"
+                className="flex items-center justify-center p-2 rounded-lg bg-gray-100 dark:bg-white/10 backdrop-blur-sm text-gray-800 dark:text-gray-300 border border-gray-200 dark:border-white/20"
                 onClick={() => setIsOpen(!isOpen)}
                 whileTap={{ scale: 0.95 }}
                 whileHover={{ scale: 1.05 }}

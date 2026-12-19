@@ -214,7 +214,7 @@ const MobileOptimizedHero = () => {
           </motion.button>
 
           <motion.a
-            href={language === 'fr' ? "/resume-fr.pdf" : "/resume.pdf"}
+            href={language === 'fr' ? "/resume-fr.pdf?v=2026-12" : "/resume.pdf?v=2026-12"}
             target="_blank"
             rel="noopener noreferrer"
             className="w-full sm:w-auto magnetic-button border-2 border-accent-600 text-accent-600 hover:bg-accent-600 hover:text-white px-6 sm:px-8 py-3 sm:py-4 rounded-lg font-semibold text-base sm:text-lg transition-all duration-300 flex items-center justify-center gap-2 relative overflow-hidden group"

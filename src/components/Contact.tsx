@@ -213,7 +213,7 @@ const Contact = () => {
                           {info.title === 'Email' && (
                             <motion.button
                               onClick={copyEmailToClipboard}
-                              className="p-1 rounded hover:bg-gray-200 dark:hover:bg-gray-700/50 transition-colors duration-300"
+                              className="flex items-center justify-center p-1 rounded hover:bg-gray-200 dark:hover:bg-gray-700/50 transition-colors duration-300"
                               whileHover={{ scale: 1.1 }}
                               whileTap={{ scale: 0.95 }}
                               title={t('contact.copy_email')}

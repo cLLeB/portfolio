@@ -30,67 +30,67 @@ const Skills = () => {
       title: t('skills.categories.programming'),
       icon: Code,
       skills: [
-        { name: 'ESP32-C3', level: 20 },
-        { name: 'C++ Firmware', level: 18 },
-        { name: 'Wi-Fi', level: 16 },
-        { name: 'Bluetooth', level: 16 },
-        { name: 'OTA Updates', level: 14 }
+        { name: 'ESP32-C3', level: 63 },
+        { name: 'C++ Firmware', level: 58 },
+        { name: 'Wi-Fi', level: 57 },
+        { name: 'Bluetooth', level: 61 },
+        { name: 'OTA Updates', level: 55 }
       ]
     },
     {
       title: t('skills.categories.frontend'),
       icon: Smartphone,
       skills: [
-        { name: 'Analog Circuit Design', level: 18 },
-        { name: 'PCB Design', level: 20 },
-        { name: 'Soldering', level: 22 },
-        { name: 'Prototyping', level: 21 },
-        { name: 'Signal Conditioning', level: 15 }
+        { name: 'Analog Circuit Design', level: 59 },
+        { name: 'PCB Design', level: 67 },
+        { name: 'Soldering', level: 69 },
+        { name: 'Prototyping', level: 64 },
+        { name: 'Signal Conditioning', level: 55 }
       ]
     },
     {
       title: t('skills.categories.backend'),
       icon: Server,
       skills: [
-        { name: 'KiCad', level: 22 },
-        { name: 'LTspice', level: 21 },
-        { name: 'ngspice', level: 17 },
-        { name: 'Cadence Virtuoso', level: 18 },
-        { name: 'Spectre', level: 14 }
+        { name: 'KiCad', level: 68 },
+        { name: 'LTspice', level: 64 },
+        { name: 'ngspice', level: 61 },
+        { name: 'Cadence Virtuoso', level: 61 },
+        { name: 'Spectre', level: 57 }
       ]
     },
     {
       title: t('skills.categories.network'),
       icon: Network,
       skills: [
-        { name: 'Packet Tracer', level: 22 },
-        { name: 'Wireshark', level: 21 },
-        { name: 'GNS3', level: 23 },
-        { name: 'Nmap', level: 20 },
-        { name: 'Cisco IOS', level: 24 },
-        { name: 'Linux Networking', level: 25 }
+        { name: 'Packet Tracer', level: 70 },
+        { name: 'Wireshark', level: 62 },
+        { name: 'GNS3', level: 69 },
+        { name: 'Nmap', level: 62 },
+        { name: 'Cisco IOS', level: 71 },
+        { name: 'Linux Networking', level: 69 }
       ]
     },
     {
       title: t('skills.categories.devops'),
       icon: Cloud,
       skills: [
-        { name: 'C++', level: 14 },
-        { name: 'Python', level: 18 },
-        { name: 'JavaScript/TypeScript', level: 15 },
-        { name: 'Java', level: 12 },
-        { name: 'Git/GitHub', level: 20 }
+        { name: 'C++', level: 55 },
+        { name: 'Python', level: 58 },
+        { name: 'JavaScript/TypeScript', level: 57 },
+        { name: 'Java', level: 53 },
+        { name: 'Git/GitHub', level: 63 }
       ]
     },
     {
       title: t('skills.categories.tools'),
       icon: Settings,
       skills: [
-        { name: 'Digital Multimeter', level: 22 },
-        { name: 'Soldering Station', level: 22 },
-        { name: 'Function Generator', level: 14 },
-        { name: '3D Printing', level: 12 },
-        { name: 'VS Code', level: 25 }
+        { name: 'Digital Multimeter', level: 66 },
+        { name: 'Soldering Station', level: 68 },
+        { name: 'Function Generator', level: 58 },
+        { name: '3D Printing', level: 54 },
+        { name: 'VS Code', level: 71 }
       ]
     }
   ]

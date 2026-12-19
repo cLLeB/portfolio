@@ -242,7 +242,7 @@ const EnhancedHero = () => {
           <Button
             variant="outline"
             size="lg"
-            href={language === 'fr' ? "/resume-fr.pdf" : "/resume.pdf"}
+            href={language === 'fr' ? "/resume-fr.pdf?v=2026-12" : "/resume.pdf?v=2026-12"}
             target="_blank"
             icon={<Download size={20} />}
             className="min-w-[200px]"
