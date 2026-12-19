@@ -41,6 +41,22 @@ const personJsonLd = {
   sameAs: ['https://www.linkedin.com/in/caleb-kyere-boateng', 'https://github.com/cLLeB'],
 }
 
+// Runs before React. Labels the /fr page as French, and stops React from crashing the whole page
+// when something outside it (Google Translate, an extension) has moved or replaced a text node.
+const bootScript = `
+(function () {
+  if (/^\\/fr(\\/|$)/.test(location.pathname)) document.documentElement.lang = 'fr';
+  var remove = Node.prototype.removeChild, insert = Node.prototype.insertBefore;
+  Node.prototype.removeChild = function (child) {
+    if (child && child.parentNode !== this) return child;
+    return remove.apply(this, arguments);
+  };
+  Node.prototype.insertBefore = function (node, ref) {
+    if (ref && ref.parentNode !== this) return insert.call(this, node, null);
+    return insert.apply(this, arguments);
+  };
+})();`
+
 export const metadata: Metadata = {
   title: 'Caleb Kwabena Kyere Boateng | Embedded Systems, Electronics & Microelectronics',
   description: 'Embedded systems engineering student at JUNIA ISEN in Lille. Circuit simulation, PCB design, firmware and testing: an ESP32-C3 smart USB-C charge controller, an optical lock-in amplifier and a CMOS amplifier in Cadence Virtuoso.',
@@ -54,6 +70,8 @@ export const metadata: Metadata = {
     telephone: false,
   },
   metadataBase: new URL('https://www.kyere.tech/'),
+  // The site has its own French and English versions; browser translation breaks the page.
+  other: { google: 'notranslate' },
   // Ownership proof for Google Search Console; keep it, or the site loses its verified status.
   verification: { google: 'abuiimAtTPBlUMXcM5tFCY_as0h7x1VbFhpMFbYRzbY' },
   openGraph: {
@@ -97,8 +115,9 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
+    <html lang="en" translate="no" className="scroll-smooth notranslate" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <link rel="icon" type="image/x-icon" href="/favicon/favicon.ico" />
         <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png" />
